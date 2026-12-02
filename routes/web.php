@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BeritaController;
+use App\Http\Controllers\MahasiswaController;
 use Illuminate\Support\Facades\Route;
 use App\Models\Berita;
 
@@ -30,3 +31,9 @@ Route::get('/contact', function () {
         "title" => "contact"
     ]);
 });
+
+Route::get('/mahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa.index');
+
+Route::get('/tambahmahasiswa', [MahasiswaController::class, 'tambahmahasiswa'])->name('mahasiswa.create');
+Route::post('/insertmahasiswa', [MahasiswaController::class, 'insertmahasiswa'])->name('mahasiswa.insert');
+Route::get('/datamahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa.index');
