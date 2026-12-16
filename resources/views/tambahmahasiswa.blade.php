@@ -1,83 +1,67 @@
-@extends('layouts.main')
+@extends('layouts.backend')
 
 @section('content')
 
-<div class="text-center mt-4">
-    <h2>Tambah Data Mahasiswa</h2>
-</div>
+<div class="container mt-4">
 
-<div class="row justify-content-center mt-3">
-    <div class="col-md-6">
-        <div class="card">
-            <div class="card-body">
-                <form action="{{ route('mahasiswa.insert') }}" method="POST" enctype="multipart/form-data">
-                    @csrf
+    <h3 class="mb-2">Data Mahasiswa</h3>
 
-                    <div class="mb-3">
-                        <label for="nama" class="form-label">Nama</label>
-                        <input type="text" name="nama" id="nama"
-                               class="form-control @error('nama') is-invalid @enderror"
-                               value="{{ old('nama') }}">
-                        @error('nama')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
+    <a href="{{ url('/tambahmahasiswa') }}"
+       class="btn btn-success btn-sm mb-3">
+        Tambah +
+    </a>
 
-                    <div class="mb-3">
-                        <label for="nim" class="form-label">NIM</label>
-                        <input type="text" name="nim" id="nim"
-                               class="form-control @error('nim') is-invalid @enderror"
-                               value="{{ old('nim') }}">
-                        @error('nim')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
 
-                    <div class="mb-3">
-                        <label for="prodi" class="form-label">Program Studi</label>
-                        <input type="text" name="prodi" id="prodi"
-                               class="form-control @error('prodi') is-invalid @enderror"
-                               value="{{ old('prodi') }}">
-                        @error('prodi')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>NIM</th>
+                    <th>Prodi</th>
+                    <th>Email</th>
+                    <th>No HP</th>
+                    <th>Foto</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
 
-                    <div class="mb-3">
-                        <label for="email" class="form-label">Email</label>
-                        <input type="email" name="email" id="email"
-                               class="form-control @error('email') is-invalid @enderror"
-                               value="{{ old('email') }}">
-                        @error('email')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
+            <tbody>
+                @forelse ($datas as $data)
+                    <tr>
+                        <td>{{ $loop->iteration }}</td>
+                        <td>{{ $data->nama }}</td>
+                        <td>{{ $data->nim }}</td>
+                        <td>{{ $data->prodi }}</td>
+                        <td>{{ $data->email }}</td>
+                        <td>{{ $data->nohp }}</td>
+                        <td>{{ $data->foto }}</td>
 
-                    <div class="mb-3">
-                        <label for="nohp" class="form-label">Nomor HP</label>
-                        <input type="text" name="nohp" id="nohp"
-                               class="form-control @error('nohp') is-invalid @enderror"
-                               value="{{ old('nohp') }}">
-                        @error('nohp')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
+                        <td>
+                            <button type="button"
+                                    class="btn btn-primary btn-sm">
+                                Edit
+                            </button>
 
-                    <div class="mb-3">
-                        <label for="foto" class="form-label">Foto</label>
-                        <input type="file" name="foto" id="foto" accept="image/*"
-                               class="form-control @error('foto') is-invalid @enderror">
-                        @error('foto')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
+                            <button type="button"
+                                    class="btn btn-danger btn-sm">
+                                Hapus
+                            </button>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="8" class="text-center">
+                            Belum ada data mahasiswa.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
 
-                    <button type="submit" class="btn btn-primary">Submit</button>
-                    <a href="{{ route('mahasiswa.index') }}" class="btn btn-secondary">Batal</a>
-                </form>
-            </div>
-        </div>
+        </table>
     </div>
+
 </div>
 
 @endsection

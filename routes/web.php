@@ -1,39 +1,39 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\MahasiswaController;
-use Illuminate\Support\Facades\Route;
-use App\Models\Berita;
-
 
 Route::get('/', function () {
-    return view('home', [
-        "title" => "Home"
-    ]);
+    return view('home', ['title' => 'Home']);
 });
 
 Route::get('/profile', function () {
     return view('profile', [
-        "title" => "Home",
-        "name" => "Zidni Faradisa",
-        "nim" => "13242520009",
-        "prodi" => "S1 Teknologi Informasi",
-        "gambar" => "zyd.jpg"
+        'title' => 'Home',
+        'name' => 'Hilda AS',
+        'nim' => '13242520029',
+        'prodi' => 'Teknologi Informasi',
+        'gambar' => 'james.jpg'
     ]);
 });
 
-
-Route::get('/berita',[BeritaController::class, 'tampilberita']);
-Route::get('berita/{slug}', [Beritacontroller::class, 'tampilberitatunggal']);
+Route::get('/berita', [BeritaController::class, 'tampilberita']);
+Route::get('/berita/{slug}', [BeritaController::class, 'tampilberitatunggal']);
 
 Route::get('/contact', function () {
-    return view('contact', [
-        "title" => "contact"
-    ]);
+    return view('contact', ['title' => 'contact']);
 });
 
-Route::get('/mahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa.index');
+/// retrive
+Route::get('/datamahasiswa', [MahasiswaController::class, 'index'])->name('datamahasiswa');
+/// create
+Route::get('/tambahmahasiswa', [MahasiswaController::class, 'tambahmahasiswa']);
 
-Route::get('/tambahmahasiswa', [MahasiswaController::class, 'tambahmahasiswa'])->name('mahasiswa.create');
-Route::post('/insertmahasiswa', [MahasiswaController::class, 'insertmahasiswa'])->name('mahasiswa.insert');
-Route::get('/datamahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa.index');
+Route::post('/insertmahasiswa', [MahasiswaController::class, 'insertmahasiswa'])
+    ->name('mahasiswa.store');
+///update
+Route::get('/tampildata/{id}', [MahasiswaController::class, 'getMahasiswa'])->name('tampildata');
+Route::post('/editMahasiswa/{id}', [MahasiswaController::class, 'editmahasiswa'])->name('editmahasiswa');
+/// delete
+Route::post('/deletdata/{id}', [MahasiswaController::class, 'deletdata'])->name('deletdata');

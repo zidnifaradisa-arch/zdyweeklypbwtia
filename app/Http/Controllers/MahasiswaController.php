@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\Mahasiswa;
@@ -9,92 +8,60 @@ class MahasiswaController extends Controller
 {
     public function index()
     {
-        return view('mahasiswa', [
-            'title' => 'Mahasiswa',
-            'data'  => Mahasiswa::all(),
-        ]);
+        $datas = Mahasiswa::all();
+        return view('mahasiswa', compact('datas'));
     }
 
     public function tambahmahasiswa()
     {
-        return view('tambahmahasiswa', [
-            'title' => 'Tambah Mahasiswa',
-        ]);
+        return view('tambahmahasiswa');
     }
-    public function editmahasiswa($id)
-{
-    return view('editmahasiswa', [
-        'title' => 'Edit Mahasiswa',
-        'm'     => Mahasiswa::findOrFail($id),
-    ]);
-}
-
-public function updatemahasiswa(Request $request, $id)
-{
-    $mahasiswa = Mahasiswa::findOrFail($id);
-
-    $validated = $request->validate([
-        'nama'  => 'required|string|max:255',
-        'nim'   => 'required|string|max:20|unique:mahasiswas,nim,' . $mahasiswa->id,
-        'prodi' => 'required|string|max:255',
-        'email' => 'required|email|unique:mahasiswas,email,' . $mahasiswa->id,
-        'nohp'  => 'required|string|max:15',
-        'foto'  => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-    ]);
-
-    if ($request->hasFile('foto')) {
-        // hapus foto lama
-        if ($mahasiswa->foto && file_exists(public_path('fotomahasiswa/' . $mahasiswa->foto))) {
-            unlink(public_path('fotomahasiswa/' . $mahasiswa->foto));
-        }
-
-        $file = $request->file('foto');
-        $namaFile = time() . '_' . $file->getClientOriginalName();
-        $file->move(public_path('fotomahasiswa'), $namaFile);
-        $validated['foto'] = $namaFile;
-    }
-
-    $mahasiswa->update($validated);
-
-    return redirect()->route('mahasiswa.index')
-        ->with('success', 'Data mahasiswa berhasil diperbarui.');
-}
-
-public function hapusmahasiswa($id)
-{
-    $mahasiswa = Mahasiswa::findOrFail($id);
-
-    if ($mahasiswa->foto && file_exists(public_path('fotomahasiswa/' . $mahasiswa->foto))) {
-        unlink(public_path('fotomahasiswa/' . $mahasiswa->foto));
-    }
-
-    $mahasiswa->delete();
-
-    return redirect()->route('mahasiswa.index')
-        ->with('success', 'Data mahasiswa berhasil dihapus.');
-}
 
     public function insertmahasiswa(Request $request)
     {
-        $validated = $request->validate([
-            'nama'  => 'required|string|max:255',
-            'nim'   => 'required|string|max:20|unique:mahasiswas,nim',
+        $request->validate([
+            'nama' => 'required|string|max:255',
+            'nim' => 'required|numeric|unique:mahasiswas,nim',
             'prodi' => 'required|string|max:255',
             'email' => 'required|email|unique:mahasiswas,email',
-            'nohp'  => 'required|string|max:15',
-            'foto'  => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'nohp' => 'required|string|max:20',
+            'foto' => 'nullable|string|max:255',
         ]);
 
-        if ($request->hasFile('foto')) {
-            $file = $request->file('foto');
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('fotomahasiswa'), $namaFile);
-            $validated['foto'] = $namaFile;
-        }
+        Mahasiswa::create([
+            'nama' => $request->nama,
+            'nim' => $request->nim,
+            'prodi' => $request->prodi,
+            'email' => $request->email,
+            'nohp' => $request->nohp,
+            'foto' => $request->foto,
+        ]);
 
-        Mahasiswa::create($validated);
+        return redirect('/datamahasiswa')
+            ->with('success', 'Data mahasiswa berhasil ditambahkan!');
+    }
 
-        return redirect()->route('mahasiswa.index')
-            ->with('success', 'Data mahasiswa berhasil ditambahkan.');
+    public function getMahasiswa($id)
+    {
+        $data = Mahasiswa::findOrFail($id);
+        
+        return view('tampilmahasiswa', compact('data'));
+    }
+
+    public function editmahasiswa(Request $request, $id)
+    {
+        $data = Mahasiswa::findOrFail($id);
+        $data->update($request->all());
+
+        return redirect()->route('datamahasiswa')->with('success', 'Data mahasiswa berhasil diupdate!');
+    }
+
+    public function deletedata($id)
+    {
+        $data = Mahasiswa::findOrFail($id);
+        $data->delete();
+
+        return redirect()->route('datamahasiswa')->with('success', 'Data mahasiswa berhasil dihapus!');
+
     }
 }
